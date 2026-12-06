@@ -1,7 +1,4 @@
 {
-  "origins": [
-    "https://zotlit.aidenlx.site",
-    "https://zotlit-beta.aidenlx.site"
-  ],
+  "origins": ["https://zotlit.com", "https://beta.zotlit.com"],
   "originsRegex": ["http://localhost:[0-9]+"]
 }
