@@ -49,12 +49,19 @@ export class LinkManifest implements BatchManifest {
 
   constructor(scan: LinkScan) {
     this.#scan = scan;
-    const { linked, ambiguous, missing, taken, shared } = scan.plan;
+    const { linked, unreadable, ambiguous, missing, taken, shared } = scan.plan;
     this.#linked = {
       header: (count) => m.link_notes_group_linked({ count }),
       items: linked.map((path) => ({ label: path })),
     };
     this.#skipped = [
+      {
+        header: (count) => m.link_notes_group_unreadable({ count }),
+        items: unreadable.map((path) => ({
+          label: path,
+          reason: m.link_notes_reason_unreadable(),
+        })),
+      },
       {
         header: (count) => m.link_notes_group_ambiguous({ count }),
         items: ambiguous.map((note) => ({

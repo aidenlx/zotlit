@@ -133,7 +133,7 @@ describe("planLinks", () => {
   const clue = { source: "filename", citekey: "k" } as const;
   const unique = (path: string, indexedKey: string): ScannedNote => ({
     path,
-    linked: false,
+    state: "searched",
     clue,
     match: { kind: "unique", indexedKey },
   });
@@ -143,11 +143,12 @@ describe("planLinks", () => {
   };
   const plan = planLinks(
     [
-      { path: "a.md", linked: true },
-      { path: "b.md", linked: false, clue, match: { kind: "missing" } },
+      { path: "a.md", state: "linked" },
+      { path: "j.md", state: "unreadable" },
+      { path: "b.md", state: "searched", clue, match: { kind: "missing" } },
       {
         path: "c.md",
-        linked: false,
+        state: "searched",
         clue,
         match: { kind: "ambiguous", candidates: ["AMBG2345", "AMBG6789"] },
       },
@@ -163,6 +164,10 @@ describe("planLinks", () => {
 
   it("lists a note that has zotero-key as already linked", () => {
     expect(plan.linked).toEqual(["a.md"]);
+  });
+
+  it("skips a note whose properties Obsidian cannot read", () => {
+    expect(plan.unreadable).toEqual(["j.md"]);
   });
 
   it("skips a note whose paper is not found", () => {

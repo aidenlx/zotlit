@@ -70,6 +70,25 @@ describe("linkNote", () => {
     }),
   );
 
+  it.effect.each([
+    [
+      "a title with a colon, as the default Citations template writes it",
+      "---\ntitle: Smith: A study\nauthors: Jane Smith\nyear: 2020\n---\n\nBody",
+    ],
+    [
+      "a second zotero-key",
+      "---\nzotero-key: ABCD2345\nzotero-key: ABCD2345\n---\nBody",
+    ],
+    ["an alias without an anchor", "---\ntitle: *Smith\n---\nBody"],
+    ["text in place of properties", "---\nIntro\n---\nBody"],
+  ] as const)("leaves a note whose properties hold %s", ([, before]) =>
+    Effect.gen(function* () {
+      const { result, text } = yield* linked(before);
+      expect(text).toBe(before);
+      expect(result).toBe(false);
+    }),
+  );
+
   it.effect("writes a key of digits as text", () =>
     Effect.gen(function* () {
       const { text } = yield* linked("---\n---\n", "23456789");

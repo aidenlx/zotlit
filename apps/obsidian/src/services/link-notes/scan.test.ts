@@ -35,6 +35,10 @@ const paper = (indexedKey: string) =>
     item: { itemID: 1, libraryID: 1, key: indexedKey, indexedKey },
   }) as const;
 
+/** The default literature note of the Citations plugin. */
+const CITATIONS_NOTE =
+  "---\ntitle: Smith: A study\nauthors: Jane Smith\nyear: 2020\n---\n\n";
+
 function vaultWith(
   notes: readonly {
     readonly path: string;
@@ -132,6 +136,7 @@ describe("scanFolder", () => {
             },
           ],
           linked: ["literatures/linked.md"],
+          unreadable: [],
           ambiguous: [],
           missing: [
             {
@@ -168,6 +173,41 @@ describe("scanFolder", () => {
         ).toEqual([]);
         expect(plan.linked).toEqual(["literatures/smith2020.md"]);
       }),
+  );
+  it.effect(
+    "lists a note of the default Citations template whose title has a colon as unreadable, on each run, and links it after the title gets quotes",
+    () =>
+      Effect.gen(function* () {
+        const vault = yield* Vault;
+        const file = (yield* vault.getFileByPath("literatures/@smith2020.md"))!;
+        for (let run = 1; run <= 2; run++) {
+          const { plan } = yield* scanFolder("literatures/");
+          expect(plan.unreadable).toEqual(["literatures/@smith2020.md"]);
+          expect(
+            plan.ready.map(({ path }) => path),
+            "the unreadable note must not take the paper of a good note",
+          ).toEqual(["literatures/smith2020.md"]);
+          expect(yield* linkNote(file, "SMTH2345")).toBe(false);
+          expect(yield* vault.read(file)).toBe(CITATIONS_NOTE);
+        }
+        yield* vault.process(file, (text) =>
+          text.replace("Smith: A study", '"Smith: A study"'),
+        );
+        const { plan } = yield* scanFolder("literatures/");
+        expect(plan.unreadable).toEqual([]);
+        expect(plan.shared.map(({ path }) => path)).toEqual([
+          "literatures/@smith2020.md",
+          "literatures/smith2020.md",
+        ]);
+        expect(yield* linkNote(file, "SMTH2345")).toBe(true);
+      }).pipe(
+        Effect.provide(
+          vaultWith([
+            { path: "literatures/@smith2020.md", text: CITATIONS_NOTE },
+            { path: "literatures/smith2020.md", text: "Good note" },
+          ]),
+        ),
+      ),
   );
   it.effect(
     "writes no zotero-key to an Imported Note that the metadata cache has not read yet",
