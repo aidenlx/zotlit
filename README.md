@@ -9,24 +9,24 @@
 <p>Read and annotate papers beside your draft, find any highlight in your library, and cite as you write. Zotero keeps your PDFs; Obsidian keeps your thinking.</p>
 
 <p>
-  <a href="https://zotlit.aidenlx.site">🌐 Website</a>
+  <a href="https://zotlit.com">🌐 Website</a>
   ·
-  <a href="https://zotlit.aidenlx.site/docs">📖 Docs</a>
+  <a href="https://zotlit.com/docs">📖 Docs</a>
   ·
-  <a href="https://zotlit.aidenlx.site/community">💬 Community</a>
+  <a href="https://zotlit.com/community">💬 Community</a>
   ·
-  <a href="https://zotlit.aidenlx.site/zh-CN/docs" lang="zh-CN">简体中文文档</a>
+  <a href="https://zotlit.com/zh-CN/docs" lang="zh-CN">简体中文文档</a>
 </p>
 
 <p>
   <a href="https://github.com/aidenlx/zotlit/stargazers"><img alt="GitHub stars" src="https://custom-icon-badges.demolab.com/github/stars/aidenlx/zotlit"></a>
   <a href="LICENSE"><img alt="License" src="https://custom-icon-badges.demolab.com/github/license/aidenlx/zotlit?logo=law&logoColor=white"></a>
-  <a href="https://zotlit.aidenlx.site/docs/install-zotlit"><img alt="Obsidian plugin version" src="https://custom-icon-badges.demolab.com/badge/dynamic/json?query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Faidenlx%2Fzotlit%2Fmain%2Fapps%2Fobsidian%2Fpackage.json&label=obsidian%20plugin&logo=obsidian&logoColor=white&color=8b6cef"></a>
-  <a href="https://zotlit.aidenlx.site/docs/install-companion"><img alt="Zotero companion version" src="https://custom-icon-badges.demolab.com/badge/dynamic/json?query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Faidenlx%2Fzotlit%2Fmain%2Fapps%2Fzotero%2Fpackage.json&label=zotero%20companion&logo=zotero-32&color=bc3a3c"></a>
+  <a href="https://zotlit.com/docs/install-zotlit"><img alt="Obsidian plugin version" src="https://custom-icon-badges.demolab.com/badge/dynamic/json?query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Faidenlx%2Fzotlit%2Fmain%2Fapps%2Fobsidian%2Fpackage.json&label=obsidian%20plugin&logo=obsidian&logoColor=white&color=8b6cef"></a>
+  <a href="https://zotlit.com/docs/install-companion"><img alt="Zotero companion version" src="https://custom-icon-badges.demolab.com/badge/dynamic/json?query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Faidenlx%2Fzotlit%2Fmain%2Fapps%2Fzotero%2Fpackage.json&label=zotero%20companion&logo=zotero-32&color=bc3a3c"></a>
 </p>
 
 <p>
-  <a href="https://zotlit.aidenlx.site/docs/install-zotlit"><img alt="Install in Obsidian" src="https://custom-icon-badges.demolab.com/badge/-Install%20in%20Obsidian-8b6cef?style=for-the-badge&logo=obsidian"></a>
+  <a href="https://zotlit.com/docs/install-zotlit"><img alt="Install in Obsidian" src="https://custom-icon-badges.demolab.com/badge/-Install%20in%20Obsidian-8b6cef?style=for-the-badge&logo=obsidian"></a>
 </p>
 
 </div>
@@ -36,10 +36,10 @@
 >
 > If the installer is older, ZotLit does not load. Obsidian shows _Failed to load plugin "zotlit"_, and the developer console shows a `SyntaxError`.
 >
-> **Fix:** download Obsidian from [obsidian.md/download](https://obsidian.md/download) and run it over your current installation. Nothing is deleted, and no notes are lost. [Full steps →](https://zotlit.aidenlx.site/docs/how-to/update-obsidian-installer)
+> **Fix:** download Obsidian from [obsidian.md/download](https://obsidian.md/download) and run it over your current installation. Nothing is deleted, and no notes are lost. [Full steps →](https://zotlit.com/docs/how-to/update-obsidian-installer)
 
 > [!NOTE]
-> **Coming from v1?** v2 is a major upgrade with breaking changes. Your existing literature notes and custom templates do not carry over unchanged. Read the [migration guide](https://zotlit.aidenlx.site/docs/how-to/migrate-from-v1) before upgrading.
+> **Coming from v1?** v2 is a major upgrade with breaking changes. Your existing literature notes and custom templates do not carry over unchanged. Read the [migration guide](https://zotlit.com/docs/how-to/migrate-from-v1) before upgrading.
 
 ## Overview
 
@@ -51,7 +51,7 @@ ZotLit lets Zotero manage your papers, PDFs, and annotations, and keeps Obsidian
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Library View**             | Browse your Zotero collections and tags in an Obsidian tab. Select a paper to see its abstract, its PDF, and how many highlights you made in each color.                                                                               |
 | **ZotLit Query**             | Ask questions of your Zotero library without leaving Obsidian: every highlight in a collection, the papers from one journal, the papers tagged for a chapter. See the answers as tables, cards, or lists, and add columns of your own. |
-| **PDF reader**               | Read a paper beside your draft. With Zotero 10, the highlights and comments you make in Obsidian save to Zotero and sync to your other devices.                                                                                        |
+| **PDF reader**               | Read a paper beside your draft. With Zotero 10 or later, the highlights and comments you make in Obsidian save to Zotero and sync to your other devices.                                                                               |
 | **Annotation view**          | See all of a paper's highlights in one list beside the PDF. Drag one into your note, and it becomes a quote that links back to its page.                                                                                               |
 | **Literature notes**         | Create a note for a paper in one step, with its details, your highlights, and a link back to Zotero.                                                                                                                                   |
 | **Citations**                | Cite as you type, and see the reference list in your citation style, such as APA or Chicago, as you write.                                                                                                                             |
@@ -60,17 +60,17 @@ ZotLit lets Zotero manage your papers, PDFs, and annotations, and keeps Obsidian
 | **Note import**              | Bring the notes you wrote in Zotero into your vault.                                                                                                                                                                                   |
 | **Keep notes updated**       | When you correct a paper's details in Zotero, update its note with one command.                                                                                                                                                        |
 | **Templates**                | Choose what each note contains and where it goes. Use a different layout for books, articles, or a project, and see a live preview as you edit.                                                                                        |
-| **Agent-assisted templates** | [Describe the note you want](https://zotlit.aidenlx.site/docs/install-skill) in plain words, and your AI assistant builds and tests the template for you.                                                                              |
+| **Agent-assisted templates** | [Describe the note you want](https://zotlit.com/docs/install-skill) in plain words, and your AI assistant builds and tests the template for you.                                                                                       |
 
-Full guides live in the [documentation](https://zotlit.aidenlx.site/docs).
+Full guides live in the [documentation](https://zotlit.com/docs).
 
 ## Quick start
 
-With ZotLit [installed](https://zotlit.aidenlx.site/docs/install-zotlit), open the command palette and run **ZotLit: Open Zotero library**. The [Library View](https://zotlit.aidenlx.site/docs/how-to/use-library-view) shows your collections and papers. Select a paper to see its abstract and annotations, double-click it to [read its PDF in Obsidian](https://zotlit.aidenlx.site/docs/how-to/open-pdf-in-obsidian), or drag it into a note to cite it.
+With ZotLit [installed](https://zotlit.com/docs/install-zotlit), open the command palette and run **ZotLit: Open Zotero library**. The [Library View](https://zotlit.com/docs/how-to/use-library-view) shows your collections and papers. Select a paper to see its abstract and annotations, double-click it to [read its PDF in Obsidian](https://zotlit.com/docs/how-to/open-pdf-in-obsidian), or drag it into a note to cite it.
 
-When you have something to say about a paper, run the [create-note command](https://zotlit.aidenlx.site/docs/how-to/create-and-open-notes). ZotLit writes a Markdown note shaped by your template: frontmatter, headings, highlights, and your own notes, ready to link.
+When you have something to say about a paper, run the [create-note command](https://zotlit.com/docs/how-to/create-and-open-notes). ZotLit writes a Markdown note shaped by your template: frontmatter, headings, highlights, and your own notes, ready to link.
 
-New here? Follow the [first-note lesson →](https://zotlit.aidenlx.site/learn/connect-zotero-to-obsidian)
+New here? Follow the [first-note lesson →](https://zotlit.com/learn/connect-zotero-to-obsidian)
 
 ## Disclosures
 
@@ -90,16 +90,16 @@ New here? Follow the [first-note lesson →](https://zotlit.aidenlx.site/learn/c
 
 > [!IMPORTANT]
 > **Third-party project: back up your data**
-> ZotLit is a third-party project, not affiliated with Obsidian or Zotero, and may break when either updates. Back up your vault and Zotero data before using it. The v1 codebase remains on the [`v1` branch](https://github.com/aidenlx/zotlit/tree/v1), with [v1 docs](https://zotlit-v1.aidenlx.site).
+> ZotLit is a third-party project, not affiliated with Obsidian or Zotero, and may break when either updates. Back up your vault and Zotero data before using it. The v1 codebase remains on the [`v1` branch](https://github.com/aidenlx/zotlit/tree/v1), with [v1 docs](https://v1.zotlit.com).
 
 ## Support
 
-Ask questions, report bugs, or suggest features on the [ZotLit forum](https://zotlit-forum.aidenlx.site/). For Discord and the GitHub Discussions archive, visit the [Community page](https://zotlit.aidenlx.site/community).
+Ask questions, report bugs, or suggest features on the [ZotLit forum](https://forum.zotlit.com/). For Discord and the GitHub Discussions archive, visit the [Community page](https://zotlit.com/community).
 
 ---
 
 <div align="center">
 
-[AGPL-3.0-or-later](LICENSE) · [Credits](https://zotlit.aidenlx.site/docs/credits) · Not affiliated with Obsidian or Zotero
+[AGPL-3.0-or-later](LICENSE) · [Credits](https://zotlit.com/docs/credits) · Not affiliated with Obsidian or Zotero
 
 </div>
