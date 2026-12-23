@@ -1,6 +1,6 @@
 {
   "name": "@zotlit/zotero",
-  "version": "2.2.4",
+  "version": "2.2.5",
   "private": true,
   "description": "Zotero companion plugin for ZotLit",
   "author": "AidenLx",
@@ -49,7 +49,7 @@
   "zotero": {
     "id": "zotlit@aidenlx.site",
     "strict_min_version": "9.0",
-    "strict_max_version": "10.*",
+    "strict_max_version": "11.*",
     "icon": "../../assets/logo/zotlit-mark-auto.svg"
   }
 }

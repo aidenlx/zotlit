@@ -341,6 +341,46 @@
           ],
           "description": "Publication date, parsed from Zotero's multipart `date` field."
         },
+        "originalDate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemDateYMD"
+            },
+            {
+              "$ref": "#/$defs/ItemDateYearMonth"
+            },
+            {
+              "$ref": "#/$defs/ItemDateYear"
+            },
+            {
+              "$ref": "#/$defs/ItemDateText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original publication date; for a patent, the priority date."
+        },
+        "filingDate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemDateYMD"
+            },
+            {
+              "$ref": "#/$defs/ItemDateYearMonth"
+            },
+            {
+              "$ref": "#/$defs/ItemDateYear"
+            },
+            {
+              "$ref": "#/$defs/ItemDateText"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Filing date of a patent."
+        },
         "shortTitle": {
           "type": ["string", "null"],
           "description": "Short title."
@@ -443,6 +483,8 @@
         "citationKey",
         "citekey",
         "date",
+        "originalDate",
+        "filingDate",
         "shortTitle",
         "DOI",
         "url",
@@ -629,9 +671,6 @@
             "numberOfVolumes": {
               "type": "string"
             },
-            "originalDate": {
-              "type": "string"
-            },
             "originalPlace": {
               "type": "string"
             },
@@ -677,9 +716,6 @@
               "type": "string"
             },
             "numberOfVolumes": {
-              "type": "string"
-            },
-            "originalDate": {
               "type": "string"
             },
             "originalPlace": {
@@ -1397,13 +1433,7 @@
             "country": {
               "type": "string"
             },
-            "filingDate": {
-              "type": "string"
-            },
             "number": {
-              "type": "string"
-            },
-            "originalDate": {
               "type": "string"
             },
             "priorityNumbers": {

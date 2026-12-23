@@ -37,6 +37,7 @@ Derived files include (non-exhaustive):
   packages/db/src/lib/zt-annot-pos.ts   — annotation position schemas
   packages/db/src/lib/zt-color.ts       — annotation color palettes
   packages/db/src/lib/zt-uri.ts         — URI building and slugify rules
+  packages/db/src/lib/multipart-date.ts — date text conversion
   packages/db/src/lib/zt-key.ts         — object key validation
   packages/db/src/lib/zt-note-mark.ts   — note markup handling
   packages/item-lookup/src/format-creator.ts — creator name formatting

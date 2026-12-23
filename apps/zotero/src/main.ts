@@ -78,6 +78,10 @@ export class ZotLitZotero {
     this.#databaseStatus?.attachWindow(window);
   }
 
+  onLibraryViewLoad(window: Window): void {
+    this.#databaseStatus?.attachWindow(window);
+  }
+
   onMainWindowUnload(window: Window): void {
     this.#databaseStatus?.detachWindow(window);
   }

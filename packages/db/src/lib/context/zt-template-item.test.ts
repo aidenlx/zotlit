@@ -80,6 +80,22 @@ describe("itemToTemplateBaseData", () => {
     expect(result.publicationTitle).toBe("Tech Blog");
   });
 
+  it.each([
+    ["the multipart form of Zotero 11", "1850-03-00 March 1850"],
+    ["the text of an older Zotero", "March 1850"],
+  ])("parses the date fields of a patent from %s", (_, priorityDate) => {
+    const item = makeItem({
+      itemType: "patent",
+      priorityDate,
+      filingDate: "1851-02-03 1851-02-03",
+    });
+
+    const result = itemToTemplateBaseData({ item, tags: [] });
+
+    expect(String(result.originalDate)).toBe("1850-03");
+    expect(String(result.filingDate)).toBe("1851-02-03");
+  });
+
   it("normalizes publisher aliases", () => {
     const item = makeItem({
       itemType: "audioRecording",

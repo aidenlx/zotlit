@@ -56,6 +56,8 @@
       "abstract": null,
       "containerTitle": "Proceedings of the Open Research Conference",
       "citekey": "riveraResearchInterfaces2026",
+      "originalDate": null,
+      "filingDate": null,
       "shortTitle": null,
       "DOI": null,
       "url": null,
@@ -264,6 +266,8 @@
       "abstract": null,
       "containerTitle": "Proceedings of the Open Research Conference",
       "citekey": "riveraResearchInterfaces2026",
+      "originalDate": null,
+      "filingDate": null,
       "shortTitle": null,
       "DOI": null,
       "url": null,
@@ -376,6 +380,8 @@
           "abstract": null,
           "containerTitle": "Proceedings of the Open Research Conference",
           "citekey": "riveraResearchInterfaces2026",
+          "originalDate": null,
+          "filingDate": null,
           "shortTitle": null,
           "DOI": null,
           "url": null,
@@ -497,6 +503,8 @@
           "abstract": null,
           "containerTitle": "Proceedings of the Open Research Conference",
           "citekey": "riveraResearchInterfaces2026",
+          "originalDate": null,
+          "filingDate": null,
           "shortTitle": null,
           "DOI": null,
           "url": null,
@@ -1071,5 +1079,5 @@
       ]
     ]
   },
-  "revision": "dda6f5165b070ae3dbbb3a91bc0f1b0671df0a9207872d0dec05b91a179254de"
+  "revision": "06e127e8c5dee86eda45e23db8821ae914c797e7d6badce3ea46f06163e9474b"
 }

@@ -12,7 +12,7 @@ import type { Creator, Item } from "@/queries/items";
 
 import { parseNameParticles } from "./zt-csl-name";
 import type { CslPersonName } from "./zt-csl-name";
-import { parseItemDate } from "./zt-date";
+import { parseItemDate, parseOriginalDate } from "./zt-date";
 import type { ItemDate } from "./zt-date";
 import { extraToCsl } from "./zt-extra-to-csl";
 import { itemUri } from "./zt-uri";
@@ -201,9 +201,10 @@ function dateVariables(
   const variables: Record<string, CslDate> = {};
   for (const [variable, field] of Object.entries(CSL_DATE_FIELD_MAP)) {
     const raw = fields.get(field);
-    const date = parseDateField(
-      variable === "accessed" ? localAccessDate(raw) : raw,
-    );
+    const date =
+      field === "originalDate"
+        ? parseOriginalDate(raw)
+        : parseDateField(variable === "accessed" ? localAccessDate(raw) : raw);
     if (date) variables[variable] = toCslDate(date);
   }
   return variables;

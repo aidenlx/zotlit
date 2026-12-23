@@ -1325,6 +1325,66 @@
           ]
         },
         {
+          "name": "originalDate",
+          "description": "Original publication date; for a patent, the priority date.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
+          "description": "Filing date of a patent.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "shortTitle",
           "description": "Short title.",
           "optional": false,
@@ -2263,6 +2323,66 @@
               "code": "{{ zt.date | date: \"%Y\" }}"
             }
           ]
+        },
+        {
+          "name": "originalDate",
+          "description": "Original publication date; for a patent, the priority date.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
+          "description": "Filing date of a patent.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
         },
         {
           "name": "shortTitle",
@@ -3491,6 +3611,66 @@
           ]
         },
         {
+          "name": "originalDate",
+          "description": "Original publication date; for a patent, the priority date.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
+          "description": "Filing date of a patent.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "shortTitle",
           "description": "Short title.",
           "optional": false,
@@ -4558,6 +4738,66 @@
               "code": "{{ zt.date | date: \"%Y\" }}"
             }
           ]
+        },
+        {
+          "name": "originalDate",
+          "description": "Original publication date; for a patent, the priority date.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
+          "description": "Filing date of a patent.",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
         },
         {
           "name": "shortTitle",

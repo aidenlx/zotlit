@@ -347,6 +347,64 @@
           }
         },
         {
+          "name": "originalDate",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "shortTitle",
           "optional": false,
           "type": {
@@ -1181,6 +1239,64 @@
         },
         {
           "name": "date",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "originalDate",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
           "optional": false,
           "type": {
             "kind": "union",
@@ -2313,6 +2429,64 @@
           }
         },
         {
+          "name": "originalDate",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
           "name": "shortTitle",
           "optional": false,
           "type": {
@@ -3259,6 +3433,64 @@
         },
         {
           "name": "date",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "originalDate",
+          "optional": false,
+          "type": {
+            "kind": "union",
+            "options": [
+              {
+                "kind": "ref",
+                "name": "ItemDateYMD"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYearMonth"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateYear"
+              },
+              {
+                "kind": "ref",
+                "name": "ItemDateText"
+              },
+              {
+                "kind": "primitive",
+                "type": "null"
+              }
+            ]
+          }
+        },
+        {
+          "name": "filingDate",
           "optional": false,
           "type": {
             "kind": "union",

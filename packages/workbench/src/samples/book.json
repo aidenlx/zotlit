@@ -48,6 +48,8 @@
       "abstract": null,
       "containerTitle": null,
       "citekey": "Kahneman2011",
+      "originalDate": null,
+      "filingDate": null,
       "shortTitle": null,
       "DOI": null,
       "url": null,
@@ -118,6 +120,8 @@
       "abstract": null,
       "containerTitle": null,
       "citekey": "Kahneman2011",
+      "originalDate": null,
+      "filingDate": null,
       "shortTitle": null,
       "DOI": null,
       "url": null,
@@ -270,5 +274,5 @@
     "tags": [],
     "collections": []
   },
-  "revision": "828588b80d0582fc741e2fd4f37dcb8efa5c21a0ae2759f0013804f05e116dd6"
+  "revision": "8a4433c80ee5a371a8a3d0a17381f0dc1dfc3dc2ce1dc3d6f9949ec83ec2bfff"
 }

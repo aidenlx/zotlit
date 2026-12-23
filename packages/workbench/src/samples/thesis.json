@@ -47,6 +47,8 @@
       "abstract": null,
       "containerTitle": null,
       "citekey": "Batista2010",
+      "originalDate": null,
+      "filingDate": null,
       "shortTitle": null,
       "DOI": null,
       "url": null,
@@ -117,6 +119,8 @@
       "abstract": null,
       "containerTitle": null,
       "citekey": "Batista2010",
+      "originalDate": null,
+      "filingDate": null,
       "shortTitle": null,
       "DOI": null,
       "url": null,
@@ -271,5 +275,5 @@
     "tags": [],
     "collections": []
   },
-  "revision": "1346a6713fc951bbe41332807801085546125c6aa6b41705e9ccf788ec26806f"
+  "revision": "e6f186e3983e864ccd5a95dbdde95e3044dd4a6818118a7e35d30544b1fe9e36"
 }

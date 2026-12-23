@@ -13,16 +13,17 @@ import { defineQuery } from "./_shared";
  * has it, so it also reads supported userdata 125 databases.
  *
  * - `userdata` counts Zotero's applied migration steps. Zotero 9.0.0 through
- *   9.0.6 sit at 125; Zotero 10.0.0 raises it to 129.
+ *   9.0.6 sit at 125; Zotero 10.0.0 raises it to 129, 10.0.5 to 130, 10.0.8
+ *   to 131, and 11.0 to 133.
  * - `compatibility` is the client generation the file demands. Zotero refuses a
  *   database whose value exceeds its own `_maxCompatibility` — 7 on Zotero 9,
- *   9 on Zotero 10.
+ *   9 on Zotero 10 and 11.
  *
  * @see https://github.com/zotero/zotero/blob/10.0.0/resource/schema/userdata.sql
  * @see https://github.com/zotero/zotero/blob/10.0.0/chrome/content/zotero/xpcom/schema.js#L45
  */
 export const SUPPORTED_SCHEMA_VERSIONS = {
-  userdata: { min: 125, max: 129 },
+  userdata: { min: 125, max: 133 },
   compatibility: { min: 7, max: 9 },
 } as const;
 
