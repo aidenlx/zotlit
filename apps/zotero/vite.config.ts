@@ -36,10 +36,11 @@ const BOOTSTRAP_HOOKS = [
   "shutdown",
   "onMainWindowLoad",
   "onMainWindowUnload",
+  "onLibraryViewLoad",
 ] as const;
 const BOOTSTRAP_IIFE_NAME = "__zotlitBootstrap";
 
-// Names that bootstrap.js plucks off the `loadSubScript` scope object. Each
+// Names that bootstrap.js plucks off the script load's `target` object. Each
 // is rebound in main.js's footer so it becomes a top-level `var`.
 const MAIN_EXPORTS = ["ZotLitZotero"] as const;
 const MAIN_IIFE_NAME = "__zotlitMain";

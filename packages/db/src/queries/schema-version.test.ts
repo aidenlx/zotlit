@@ -50,9 +50,9 @@ describe("getSchemaVersions", () => {
   });
 
   it("rejects a userdata version above the range", () => {
-    withVersions({ userdata: 130, compatibility: 9 }, (db) => {
+    withVersions({ userdata: 134, compatibility: 9 }, (db) => {
       expect(getSchemaVersions(db)).toMatchObject({
-        userdata: 130,
+        userdata: 134,
         supported: false,
       });
     });

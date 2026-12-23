@@ -29,13 +29,13 @@ interface WindowBootstrapData extends BootstrapData {
 }
 
 /**
- * Scope object populated by `Services.scriptloader.loadSubScript(..., scope)`.
+ * Scope object populated by `Services.scriptloader.loadSubScriptWithOptions`.
  * The IIFE wrapper around `main.js` declares `var ZotLitZotero = ...` at its
- * top level (via the Vite/rolldown `output.footer`), and `loadSubScript`
+ * top level (via the Vite/rolldown `output.footer`), and the loader
  * attaches every top-level `var`/`function` declaration of the loaded script
- * onto the explicit `targetObj` we pass as the second argument.
+ * onto the explicit `target` we pass.
  *
- * Why an explicit scope object (rather than `this` or no second argument):
+ * Why an explicit scope object (rather than `this` or no `target`):
  *   - `this` inside `startup({...}, reason)` would be the bootstrap sandbox
  *     global, but TypeScript/ESM output runs in strict mode where the
  *     identity of `this` at the top level depends on how the bundler emits
@@ -44,7 +44,7 @@ interface WindowBootstrapData extends BootstrapData {
  *     `this` from a strict-mode function expression is fine here, but it
  *     couples our loader to a JS-language semantic that future bundler
  *     changes can quietly break.
- *   - Omitting the second argument loads the script into the *caller's*
+ *   - Omitting `target` loads the script into the *caller's*
  *     global — i.e. our bootstrap sandbox — polluting it with whatever
  *     bindings the bundle introduces (e.g. a synthetic IIFE-wrapper name).
  *   - An explicit, dedicated scope object isolates the load: only the names
@@ -69,7 +69,10 @@ function logBootstrapError(message: string, error: unknown): void {
 
 function loadMain(rootURI: string): typeof ZotLitZoteroCtor {
   const scope: MainScope = Object.create(null) as MainScope;
-  Services.scriptloader.loadSubScript(`${rootURI}${MAIN_BUNDLE_NAME}`, scope);
+  Services.scriptloader.loadSubScriptWithOptions(
+    `${rootURI}${MAIN_BUNDLE_NAME}`,
+    { target: scope, allowUnsafeURL: true },
+  );
   const ctor = scope.ZotLitZotero;
   if (!ctor) {
     throw new Error(
@@ -115,4 +118,9 @@ export function onMainWindowLoad({ window }: WindowBootstrapData): void {
 
 export function onMainWindowUnload({ window }: WindowBootstrapData): void {
   plugin?.onMainWindowUnload(window);
+}
+
+/** Zotero 11 calls this when a library tab of a main window finishes loading. */
+export function onLibraryViewLoad({ window }: WindowBootstrapData): void {
+  plugin?.onLibraryViewLoad(window);
 }

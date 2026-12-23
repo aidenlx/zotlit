@@ -51,6 +51,13 @@ const ICON_APPEARANCE = {
   { stroke: string; tooltip: FluentMessageId }
 >;
 
+interface LibraryWindow extends Window {
+  ZoteroPane?: {
+    /** Absent before Zotero 11. */
+    libraryViews?: Iterable<{ getElement(id: string): Element | null }>;
+  };
+}
+
 export interface DatabaseStatus extends Disposable {
   attachWindow(window: Window): void;
   detachWindow(window: Window): void;
@@ -138,9 +145,22 @@ function paintIcon(button: Element, state: DatabaseIconState): void {
   button.setAttribute("data-l10n-id", tooltip);
 }
 
-function paintControl(checkpoint: WalCheckpoint, window: Window): void {
-  const document = window.document;
-  const wrapper = document.getElementById(CONTROL_ID);
+// Zotero 11 gives each library tab its own sidenav, all with the same element
+// id, so a document lookup finds only the first.
+function librarySidenavs(window: Window): Element[] {
+  const views = (window as LibraryWindow).ZoteroPane?.libraryViews;
+  const sidenavs = views
+    ? Array.from(views, (view) => view.getElement(SIDENAV_ID))
+    : [window.document.getElementById(SIDENAV_ID)];
+  return sidenavs.filter((sidenav) => sidenav !== null);
+}
+
+function controlOf(sidenav: Element): Element | null {
+  return sidenav.querySelector(`:scope > .${CONTROL_ID}`);
+}
+
+function paintControl(checkpoint: WalCheckpoint, sidenav: Element): void {
+  const wrapper = controlOf(sidenav);
   const button = wrapper?.firstElementChild;
   if (!wrapper || !button) return;
   // Visibility follows the Checkpoint itself, not the notify switch: the
@@ -153,20 +173,22 @@ function paintControl(checkpoint: WalCheckpoint, window: Window): void {
   wrapper.toggleAttribute("hidden", hidden);
   const state = databaseIconState(status);
   paintIcon(button, state);
-  void document.l10n?.translateFragment(wrapper);
+  void sidenav.ownerDocument.l10n?.translateFragment(wrapper);
   logger.trace("painted database status control", {
     state,
     hidden,
-    href: window.location.href,
   });
 }
 
-function injectControl(checkpoint: WalCheckpoint, window: Window): void {
+function injectControl(
+  checkpoint: WalCheckpoint,
+  window: Window,
+  sidenav: Element,
+): void {
+  if (controlOf(sidenav)) return;
   const document = window.document;
-  if (document.getElementById(CONTROL_ID)) return;
-  const sidenav = document.getElementById(SIDENAV_ID);
-  const popupset = sidenav?.querySelector(":scope > popupset");
-  if (!sidenav || !popupset) {
+  const popupset = sidenav.querySelector(":scope > popupset");
+  if (!popupset) {
     logger.warning("library sidenav unavailable for database status", {
       href: window.location.href,
     });
@@ -174,8 +196,7 @@ function injectControl(checkpoint: WalCheckpoint, window: Window): void {
   }
 
   const wrapper = document.createElement("div");
-  wrapper.id = CONTROL_ID;
-  wrapper.className = "pin-wrapper";
+  wrapper.className = `pin-wrapper ${CONTROL_ID}`;
   const button = document.createXULElement("toolbarbutton") as Element & {
     open: boolean;
   };
@@ -192,7 +213,7 @@ function injectControl(checkpoint: WalCheckpoint, window: Window): void {
   button.append(popup);
   wrapper.append(button);
   sidenav.insertBefore(wrapper, popupset);
-  paintControl(checkpoint, window);
+  paintControl(checkpoint, sidenav);
 
   button.addEventListener(
     "mousedown",
@@ -215,16 +236,18 @@ export function registerDatabaseStatus(
   checkpoint: WalCheckpoint,
 ): DatabaseStatus {
   function attachWindow(window: Window): void {
-    injectControl(checkpoint, window);
+    for (const sidenav of librarySidenavs(window))
+      injectControl(checkpoint, window, sidenav);
   }
 
   function detachWindow(window: Window): void {
-    window.document.getElementById(CONTROL_ID)?.remove();
+    for (const sidenav of librarySidenavs(window)) controlOf(sidenav)?.remove();
   }
 
   function repaintAll(): void {
     for (const window of Zotero.getMainWindows()) {
-      paintControl(checkpoint, window);
+      for (const sidenav of librarySidenavs(window))
+        paintControl(checkpoint, sidenav);
     }
   }
 

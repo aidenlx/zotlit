@@ -1,6 +1,6 @@
 # @zotlit/zotero
 
-Zotero 9 and Zotero 10 (both Firefox 140 ESR) companion plugin. `strict_min_version` is `9.0` and `strict_max_version` is `10.*`, both in `package.json` under `zotero`. No backward-compat with Zotero 8 or earlier.
+Zotero 9 and Zotero 10 (both Firefox 140 ESR) and Zotero 11 (Firefox 153) companion plugin. `strict_min_version` is `9.0` and `strict_max_version` is `11.*`, both in `package.json` under `zotero`. No backward-compat with Zotero 8 or earlier.
 
 ## Commands
 
