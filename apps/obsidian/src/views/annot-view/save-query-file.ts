@@ -4,17 +4,12 @@
 // saves through the same dialog, which there asks the name and the folder.
 //
 // @see apps/obsidian/docs/adr/0069-the-annotation-view-is-the-annotations-layout-of-the-query-view.md
-import {
-  AbstractInputSuggest,
-  Modal,
-  normalizePath,
-  prepareSimpleSearch,
-  TextComponent,
-} from "obsidian";
-import type { App, TFolder } from "obsidian";
+import { Modal, normalizePath, TextComponent } from "obsidian";
+import type { App } from "obsidian";
 
 import { composing } from "@zotlit/ui";
 
+import { FolderSuggest } from "@/lib/folder-suggest";
 import * as m from "@/lib/i18n/generated/messages";
 import { getLogger } from "@/lib/log";
 import { BaseNotice } from "@/lib/notice";
@@ -43,20 +38,6 @@ const FORBIDDEN = /[*"\\/<>:|?]/;
 interface SaveChoice {
   readonly path: string;
   readonly records: SavedRecords;
-}
-
-/** The vault's folders, as the folder field suggests them. */
-class FolderSuggest extends AbstractInputSuggest<TFolder> {
-  override getSuggestions(query: string): TFolder[] {
-    const search = prepareSimpleSearch(query);
-    return this.app.vault
-      .getAllFolders(true)
-      .filter((folder) => search(folder.path) !== null);
-  }
-
-  override renderSuggestion(folder: TFolder, el: HTMLElement): void {
-    el.setText(folder.isRoot() ? "/" : folder.path);
-  }
 }
 
 function filePath(folder: string, name: string): string {

@@ -376,6 +376,56 @@
   "batch_update_existing_confirm_none": "没有可更新的文献笔记。",
   "batch_update_group_aborted": "未运行（{count}）",
   "batch_update_close": "关闭",
+  "command_link_existing_notes_name": "将已有笔记关联到 Zotero…",
+  "link_notes_title": "将已有笔记关联到 Zotero",
+  "link_notes_folder_desc": "ZotLit 会读取此文件夹及其子文件夹中的每篇笔记，并查找对应的 Zotero 条目：先查找笔记中的 Zotero 链接，再查找 citekey 或 citationKey 属性，最后查找文件名。确认之前不会更改任何内容。",
+  "link_notes_folder_name": "文件夹",
+  "link_notes_folder_missing": "此文件夹不存在。",
+  "link_notes_folder_continue": "查找笔记",
+  "link_notes_loading_label": "正在查找每篇笔记的 Zotero 条目…",
+  "link_notes_load_failed": "无法找到这些笔记的 Zotero 条目。",
+  "link_notes_run_failed": "无法关联这些笔记。",
+  "link_notes_progress_label": "正在关联笔记…",
+  "link_notes_progress_warning": "关联完成前请保持此对话框打开。",
+  "link_notes_confirm_intro": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "{count} 篇笔记可以关联。ZotLit 只为每篇笔记添加 zotero-key 属性，不更改其他内容。"
+      }
+    }
+  ],
+  "link_notes_confirm_none": "没有可关联的笔记。",
+  "link_notes_confirm_button": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=*": "关联 {count} 篇笔记"
+      }
+    }
+  ],
+  "link_notes_summary": "完成。已关联 {linked} 篇，已有关联 {alreadyLinked} 篇，已跳过 {skipped} 篇，失败 {failed} 篇。",
+  "link_notes_summary_cancelled": "已停止。已关联 {linked} 篇，已有关联 {alreadyLinked} 篇，已跳过 {skipped} 篇，失败 {failed} 篇。",
+  "link_notes_group_ready": "可以关联（{count}）",
+  "link_notes_group_linked": "已有关联（{count}）",
+  "link_notes_group_ambiguous": "多个条目使用此文献引用标识（citation key）（{count}）",
+  "link_notes_group_missing": "未找到条目（{count}）",
+  "link_notes_group_taken": "已有其他笔记对应此条目（{count}）",
+  "link_notes_group_shared": "多篇笔记对应同一条目（{count}）",
+  "link_notes_group_done": "本次已关联（{count}）",
+  "link_notes_group_aborted": "未关联（{count}）",
+  "link_notes_source_link": "Zotero 链接（{key}）",
+  "link_notes_source_citekey": "文献引用标识（citation key）属性（{citekey}）",
+  "link_notes_source_filename": "文件名（{citekey}）",
+  "link_notes_reason_paper": "{source}：{title}",
+  "link_notes_reason_papers": "{source}：{titles}",
+  "link_notes_reason_taken": "{source}：{title}。已关联的笔记：{notes}",
+  "link_notes_untitled": "无标题条目",
+  "settings_link_notes_name": "关联已有笔记",
+  "settings_link_notes_desc": "将其他插件（如 Zotero Integration 或 Citations）创建的文献笔记关联到对应的 Zotero 条目。之后 ZotLit 会打开这些笔记，而不是创建新笔记。",
+  "settings_link_notes_action": "关联笔记…",
   "batch_import_loading": "导入笔记…",
   "batch_import_run_failed": "无法开始导入。",
   "batch_import_failed": "导入笔记失败。",

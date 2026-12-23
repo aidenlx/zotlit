@@ -122,24 +122,17 @@ export function annotationOpenUri({
 /** A positive decimal group id, the only kind Zotero writes in a link. */
 const GROUP_ID_RE = /^[1-9]\d*$/;
 
-/**
- * The inverse of {@link annotationOpenUri}: what a `zotero://open` link to an
- * annotation names. Both keys come back bare, beside the group id, so a caller
- * that needs an Indexed Key formats one itself.
- *
- * @returns `null` for anything that is not an open link carrying a valid
- *   annotation key — an attachment link with no annotation is not one.
- */
-export function parseAnnotationOpenUri(
+function parseLibraryItemUri(
   url: string,
-): AnnotationOpenUriOptions | null {
+  host: "select" | "open",
+): { parsed: URL; key: string; groupID: number | null } | null {
   let parsed: URL;
   try {
     parsed = new URL(url);
   } catch {
     return null;
   }
-  if (parsed.protocol !== "zotero:" || parsed.host !== "open") return null;
+  if (parsed.protocol !== "zotero:" || parsed.host !== host) return null;
 
   const segments = parsed.pathname.split("/").slice(1);
   let groupID: number | null;
@@ -153,17 +146,42 @@ export function parseAnnotationOpenUri(
   } else {
     return null;
   }
-  const [items, attachmentKey, ...extra] = rest;
-  if (items !== "items" || attachmentKey === undefined || extra.length > 0)
-    return null;
-
-  const annotationKey = parsed.searchParams.get("annotation");
+  const [items, key, ...extra] = rest;
   if (
-    !isItemKey(attachmentKey) ||
-    annotationKey === null ||
-    !isItemKey(annotationKey)
+    items !== "items" ||
+    key === undefined ||
+    !isItemKey(key) ||
+    extra.length > 0
   )
     return null;
+  return { parsed, key, groupID };
+}
+
+/** The inverse of {@link itemSelectUri}; `null` for any other link. */
+export function parseItemSelectUri(
+  url: string,
+): { key: string; groupID: number | null } | null {
+  const uri = parseLibraryItemUri(url, "select");
+  return uri && { key: uri.key, groupID: uri.groupID };
+}
+
+/**
+ * The inverse of {@link annotationOpenUri}: what a `zotero://open` link to an
+ * annotation names. Both keys come back bare, beside the group id, so a caller
+ * that needs an Indexed Key formats one itself.
+ *
+ * @returns `null` for anything that is not an open link carrying a valid
+ *   annotation key — an attachment link with no annotation is not one.
+ */
+export function parseAnnotationOpenUri(
+  url: string,
+): AnnotationOpenUriOptions | null {
+  const uri = parseLibraryItemUri(url, "open");
+  if (!uri) return null;
+  const { parsed, key: attachmentKey, groupID } = uri;
+
+  const annotationKey = parsed.searchParams.get("annotation");
+  if (annotationKey === null || !isItemKey(annotationKey)) return null;
 
   return {
     attachmentKey,

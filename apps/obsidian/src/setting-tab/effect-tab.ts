@@ -28,6 +28,7 @@ import type { ExcerptDisplays } from "@/services/excerpt-image/display";
 import type { ExcerptImageService } from "@/services/excerpt-image/service";
 import type { LanguagePack } from "@/services/language-pack/service";
 import type { LibraryScope } from "@/services/library-scope/service";
+import type { LinkNotes } from "@/services/link-notes/service";
 import type { Customize } from "@/services/local-bridge/customize";
 import type { LocalBridge } from "@/services/local-bridge/service";
 import type { LocalServer } from "@/services/local-server/service";
@@ -66,6 +67,7 @@ export type SettingTabEnv =
   | LanguagePack
   | ExcerptImageService
   | ExcerptDisplays
+  | LinkNotes
   | NoteFeature
   | NoteIndex
   | Vault

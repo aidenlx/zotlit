@@ -207,6 +207,58 @@
   "batch_update_existing_confirm_none": "No literature notes to update.",
   "batch_update_group_aborted": "Not run ({count})",
   "batch_update_close": "Close",
+  "command_link_existing_notes_name": "Link existing notes to Zotero…",
+  "link_notes_title": "Link existing notes to Zotero",
+  "link_notes_folder_desc": "ZotLit reads each note in this folder and its subfolders and finds its Zotero item: first from a Zotero link in the note, then from a citekey or citationKey property, then from the file name. Nothing changes before you confirm.",
+  "link_notes_folder_name": "Folder",
+  "link_notes_folder_missing": "This folder does not exist.",
+  "link_notes_folder_continue": "Find notes",
+  "link_notes_loading_label": "Finding the Zotero item of each note…",
+  "link_notes_load_failed": "Couldn't find the Zotero items of these notes.",
+  "link_notes_run_failed": "Couldn't link the notes.",
+  "link_notes_progress_label": "Linking notes…",
+  "link_notes_progress_warning": "Keep this dialog open until linking finishes.",
+  "link_notes_confirm_intro": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "1 note is ready to link. ZotLit adds the zotero-key property to it and changes nothing else.",
+        "countPlural=*": "{count} notes are ready to link. ZotLit adds the zotero-key property to each note and changes nothing else."
+      }
+    }
+  ],
+  "link_notes_confirm_none": "No notes are ready to link.",
+  "link_notes_confirm_button": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Link 1 note",
+        "countPlural=*": "Link {count} notes"
+      }
+    }
+  ],
+  "link_notes_summary": "Done. {linked} linked, {alreadyLinked} already linked, {skipped} skipped, {failed} failed.",
+  "link_notes_summary_cancelled": "Stopped. {linked} linked, {alreadyLinked} already linked, {skipped} skipped, {failed} failed.",
+  "link_notes_group_ready": "Ready to link ({count})",
+  "link_notes_group_linked": "Already linked ({count})",
+  "link_notes_group_ambiguous": "Several papers have this citation key ({count})",
+  "link_notes_group_missing": "No paper found ({count})",
+  "link_notes_group_taken": "Another note already has this paper ({count})",
+  "link_notes_group_shared": "Several notes match this paper ({count})",
+  "link_notes_group_done": "Linked ({count})",
+  "link_notes_group_aborted": "Not linked ({count})",
+  "link_notes_source_link": "Zotero link ({key})",
+  "link_notes_source_citekey": "Citation key property ({citekey})",
+  "link_notes_source_filename": "File name ({citekey})",
+  "link_notes_reason_paper": "{source}: {title}",
+  "link_notes_reason_papers": "{source}: {titles}",
+  "link_notes_reason_taken": "{source}: {title}. Linked note: {notes}",
+  "link_notes_untitled": "Untitled item",
+  "settings_link_notes_name": "Link existing notes",
+  "settings_link_notes_desc": "Connect literature notes from another plugin, such as Zotero Integration or Citations, to their Zotero items. ZotLit then opens these notes instead of creating new ones.",
+  "settings_link_notes_action": "Link notes…",
   "batch_import_loading": "Importing notes…",
   "batch_import_run_failed": "Couldn't start the import.",
   "batch_import_failed": "Failed to import notes.",

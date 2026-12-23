@@ -16,6 +16,7 @@ import { Vault } from "@/lib/obsidian-vault";
 import { leaveSettingsFor } from "@/lib/plugin-host";
 import { DEFAULT_PROFILE } from "@/lib/profile-stamp";
 import type { ProfileId } from "@/lib/profile-stamp";
+import { LinkNotes } from "@/services/link-notes/service";
 import { Customize } from "@/services/local-bridge/customize";
 import { installedStyles } from "@/services/note-feature/creation-view";
 import { Profile } from "@/services/profile/service";
@@ -114,6 +115,22 @@ export function literatureNoteItems(
         type: "folder",
         key: profileControlKey("default", "folder"),
         placeholder: defaultProfileBindingPlaceholder("note.literature-folder"),
+      },
+    },
+    {
+      id: "settings_link_existing_notes",
+      name: m.settings_link_notes_name(),
+      desc: m.settings_link_notes_desc(),
+      render: (setting) => {
+        setting.addButton((button) =>
+          button.setButtonText(m.settings_link_notes_action()).onClick(
+            () =>
+              void ctx.tab.run(
+                LinkNotes.use((linkNotes) => linkNotes.open),
+                m.link_notes_run_failed(),
+              ),
+          ),
+        );
       },
     },
     {

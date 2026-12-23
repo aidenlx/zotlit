@@ -28,6 +28,7 @@ import { ExcerptDisplays } from "@/services/excerpt-image/display";
 import { ExcerptImageService } from "@/services/excerpt-image/service";
 import { LanguagePack } from "@/services/language-pack/service";
 import { LibraryScope } from "@/services/library-scope/service";
+import { LinkNotes } from "@/services/link-notes/service";
 import { Customize } from "@/services/local-bridge/customize";
 import { LocalBridge } from "@/services/local-bridge/service";
 import { LocalServer } from "@/services/local-server/service";
@@ -85,6 +86,7 @@ export const unimplementedTabServices = Layer.mergeAll(
     ExcerptDisplays,
     stubService<ExcerptDisplays["Service"]>("ExcerptDisplays", {}),
   ),
+  Layer.mock(LinkNotes)({}),
   Layer.mock(NoteFeature)({}),
   Layer.mock(NoteIndex)({}),
   Layer.mock(Vault)({}),

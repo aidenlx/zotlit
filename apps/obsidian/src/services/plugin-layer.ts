@@ -102,6 +102,8 @@ import { layerLibraryScopeCli } from "./library-scope/cli";
 import { layerLibraryScopeNotices } from "./library-scope/notices";
 import { layerLibraryScope } from "./library-scope/service";
 import type { LibraryScope } from "./library-scope/service";
+import { layerLinkNotes, layerLinkNotesCommand } from "./link-notes/service";
+import type { LinkNotes } from "./link-notes/service";
 import { layerCustomize } from "./local-bridge/customize";
 import type { Customize, CustomizePorts } from "./local-bridge/customize";
 import { layerLocalBridge } from "./local-bridge/service";
@@ -247,6 +249,7 @@ export function pluginLayer(
   | NoteIndex
   | NoteFeature
   | NoteImporter
+  | LinkNotes
   | LocalServer
   | ZoteroLocalApi
   | ZoteroHttp
@@ -285,6 +288,7 @@ export function pluginLayer(
       startingAs("CapabilityNotices"),
     ),
     layerItemLookup.pipe(startingAs("ItemLookup")),
+    layerLinkNotes.pipe(startingAs("LinkNotes")),
     layerNoteImporter.pipe(startingAs("NoteImporter")),
     layerLocalBridge({
       webWorkbenchEnabled: WEB_WORKBENCH_ENABLED,
@@ -431,6 +435,7 @@ export function pluginLayer(
     layerLanguagePackNotices.pipe(startingAs("LanguagePackNotices")),
     layerLibraryScopeCli.pipe(startingAs("LibraryScopeCli")),
     layerLibraryScopeNotices.pipe(startingAs("LibraryScopeNotices")),
+    layerLinkNotesCommand.pipe(startingAs("LinkNotesCommand")),
     layerNoteFeatureNotices.pipe(startingAs("NoteFeatureNotices")),
     layerNoteImportCommands({ view: protocol.noteImportView }).pipe(
       startingAs("NoteImportCommands"),
