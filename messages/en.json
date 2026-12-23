@@ -86,6 +86,7 @@
   "notice_created_note": "Literature note created.",
   "notice_created_note_under_profile": "Literature note created under {profile}: {path}.",
   "notice_create_note_exists": "A literature note already exists: {path}.",
+  "notice_create_note_name_taken": "The file {path} already exists and is not linked to this Zotero item. Rename that file, or link it by adding the zotero-key property.",
   "notice_create_note_duplicates": "Multiple literature notes use this Zotero key: {paths}; resolve the duplicates before you create another note.",
   "notice_literature_note_profile_unknown": "Use Switch profile… to replace the unavailable profile “{stamp}” on this literature note.",
   "notice_imported_note_profile_unknown": "Use Switch profile… to replace the unavailable profile “{stamp}” on imported note “{target}”.",

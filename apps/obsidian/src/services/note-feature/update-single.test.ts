@@ -2,6 +2,7 @@ import { TFile } from "obsidian";
 import { describe, expect, it } from "vitest";
 
 import * as m from "@/lib/i18n/generated/messages";
+import { FileExists } from "@/lib/vault-errors";
 import { InertTemplateError } from "@/services/template/errors";
 
 import { NotePathUnavailable } from "./note-path";
@@ -35,6 +36,18 @@ describe("createNoteToast", () => {
         }),
       ),
     ).toBe(m.notice_create_note_failed());
+  });
+
+  it("names the file that holds the note's name", () => {
+    expect(
+      createNoteToast({}).error(
+        new FileExists({ path: "Reading notes/@rougier2014.md" }),
+      ),
+    ).toBe(
+      m.notice_create_note_name_taken({
+        path: "Reading notes/@rougier2014.md",
+      }),
+    );
   });
 });
 

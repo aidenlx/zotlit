@@ -7,6 +7,7 @@ import { BaseNotice } from "@/lib/notice";
 import { withProgress } from "@/lib/notifier";
 import type { NoticeMessage, ProgressCopy } from "@/lib/notifier";
 import { profileRecoveryNotice } from "@/lib/profile-recovery";
+import { FileExists } from "@/lib/vault-errors";
 import { missingPartialNotice } from "@/lib/workbench-recovery";
 import { plainNoteError } from "@/services/note-feature/errors";
 import { EmptyFilenameError } from "@/services/note-feature/filename";
@@ -156,9 +157,11 @@ export function createNoteToast(
       const e = plainError(error);
       return (
         missingPartialNotice(e, options) ??
-        (e instanceof EmptyFilenameError || isInertTemplateError(e)
-          ? e.message
-          : m.notice_create_note_failed())
+        (e instanceof FileExists
+          ? m.notice_create_note_name_taken({ path: e.path })
+          : e instanceof EmptyFilenameError || isInertTemplateError(e)
+            ? e.message
+            : m.notice_create_note_failed())
       );
     },
   };
