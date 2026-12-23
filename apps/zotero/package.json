@@ -1,6 +1,6 @@
 {
   "name": "@zotlit/zotero",
-  "version": "2.2.4",
+  "version": "2.2.5",
   "private": true,
   "description": "Zotero companion plugin for ZotLit",
   "author": "AidenLx",
