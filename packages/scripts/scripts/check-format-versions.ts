@@ -18,7 +18,9 @@ const git = (...args: string[]) =>
   });
 
 try {
-  const release = latestReleaseTag(git("tag", "--list").trim().split("\n"));
+  const release = latestReleaseTag(
+    git("tag", "--merged", "HEAD").trim().split("\n"),
+  );
   const releasedFiles = new Set(
     git("ls-tree", "-r", "--name-only", "-z", release).split("\0"),
   );
