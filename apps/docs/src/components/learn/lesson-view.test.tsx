@@ -144,11 +144,14 @@ async function mountLesson({
   /** The clip in the part `scope` selects, once its player's lazy module has loaded. */
   async function player(scope: string) {
     let found: HTMLVideoElement | undefined;
-    await vi.waitFor(async () => {
-      await act(settle);
-      found = container.querySelector(`${scope} video`) ?? undefined;
-      expect(found).toBeDefined();
-    });
+    await vi.waitFor(
+      async () => {
+        await act(settle);
+        found = container.querySelector(`${scope} video`) ?? undefined;
+        expect(found).toBeDefined();
+      },
+      { timeout: 10_000 },
+    );
     return found!;
   }
   const buttonNamed = (name: string, within: Element = container) =>

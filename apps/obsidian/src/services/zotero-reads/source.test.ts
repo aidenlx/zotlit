@@ -1285,9 +1285,9 @@ describe("ZoteroReads source", () => {
       await vi.waitFor(() =>
         expect(ports.prepareRead).toHaveBeenCalledTimes(2),
       );
+      const read = await Effect.runPromise(Deferred.await(acquired));
       await source.close();
 
-      const read = await Effect.runPromise(Deferred.await(acquired));
       Effect.runSync(Deferred.succeed(late, undefined));
       await expect(readdir(dirname(read.path))).rejects.toMatchObject({
         code: "ENOENT",
