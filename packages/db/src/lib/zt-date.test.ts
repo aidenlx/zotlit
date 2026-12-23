@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatItemDate, parseItemDate } from "./zt-date";
+import { formatItemDate, parseItemDate, parseOriginalDate } from "./zt-date";
 import type { ItemDate } from "./zt-date";
 
 describe("parseItemDate", () => {
@@ -121,6 +121,20 @@ describe("parseItemDate", () => {
     expect(parsed.value.equals(Temporal.PlainDate.from("2024-02-29"))).toBe(
       true,
     );
+  });
+});
+
+describe("parseOriginalDate", () => {
+  it.each([
+    ["1850-03-00 March 1850", "1850-03"],
+    ["March 1850", "1850-03"],
+    ["1850-03-02", "1850-03-02"],
+    ["c. 350 BCE", "c. 350 BCE"],
+  ])("reads %j as Zotero 11 stores it", (raw, text) => {
+    const parsed = parseOriginalDate(raw);
+
+    expect(String(parsed)).toBe(text);
+    expect(parsed?.raw).toBe(raw);
   });
 });
 

@@ -973,7 +973,11 @@ export type ItemFields =
   | VideoRecordingFields
   | WebpageFields;
 
-export const ZOTERO_DATE_FIELDS = ["date", "filingDate"] as const;
+export const ZOTERO_DATE_FIELDS = [
+  "date",
+  "filingDate",
+  "originalDate",
+] as const;
 
 /**
  * Maps item-type-specific field names to their canonical base field.

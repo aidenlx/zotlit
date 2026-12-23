@@ -1,5 +1,6 @@
 import { regex } from "arkregex";
 
+import { strToMultipart } from "./multipart-date";
 import { defineToString } from "./to-string";
 
 /** Full Y/M/D date parsed into a `Temporal.PlainDate`. */
@@ -129,6 +130,19 @@ const YEAR_RE = regex("\\b[12]\\d{3}\\b");
 export function parseItemDate(raw: string | null | undefined): ItemDate | null {
   const date = parseItemDateInner(raw);
   return date && withToString(date);
+}
+
+/**
+ * Zotero 10 and earlier store Original Date and Priority Date as text.
+ * Reads that text as the upgrade to Zotero 11 converts it.
+ */
+export function parseOriginalDate(
+  raw: string | null | undefined,
+): ItemDate | null {
+  if (!raw || MULTIPART_RE.test(raw)) return parseItemDate(raw);
+  const currentYear = Temporal.Now.plainDateISO().year;
+  const date = parseItemDate(strToMultipart(raw, { currentYear }));
+  return date && withToString({ ...date, raw });
 }
 
 /** Attaches the {@link formatItemDate} rendering as the date's `toString`. */

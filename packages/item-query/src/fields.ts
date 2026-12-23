@@ -4,8 +4,10 @@ import {
   creatorFieldModeToName,
   creatorTypePriority,
   parseItemDate,
+  parseOriginalDate,
   tagTypeToName,
 } from "@zotlit/db";
+import type { ItemDate } from "@zotlit/db";
 import type {
   HydratedCreator,
   HydratedItem,
@@ -226,16 +228,20 @@ function zoteroField(name: string): FieldDefinition {
       filter: { type: "string", read },
     };
   }
+  const parse =
+    (FIELD_ALIASES[name] ?? name) === "originalDate"
+      ? parseOriginalDate
+      : parseItemDate;
   return {
     shape: DATE_SHAPE,
     needs: () => ({ builtIn }),
-    read: (item) => dateValue(read(item)),
-    sortKey: (item) => firstDay(dateValue(read(item)) as ProjectionJson),
+    read: (item) => dateValue(parse(read(item))),
+    sortKey: (item) => firstDay(dateValue(parse(read(item))) as ProjectionJson),
     valueSortKey: firstDay,
     // A calendar date at the precision the Item gives.
     filter: {
       type: "date",
-      read: (item) => fromItemDate(parseItemDate(read(item))),
+      read: (item) => fromItemDate(parse(read(item))),
     },
   };
 }
@@ -274,8 +280,7 @@ function isDateField(name: string): boolean {
 }
 
 /** A Zotero multipart date as a structured value; `null` without a date. */
-function dateValue(raw: string | null): ProjectionValue {
-  const date = parseItemDate(raw);
+function dateValue(date: ItemDate | null): ProjectionValue {
   if (!date) return null;
   return {
     kind: date.kind,

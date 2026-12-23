@@ -1446,6 +1446,17 @@ describe("date fields", () => {
     ).toBe(2020);
   });
 
+  it.each([
+    ["originalDate", "1850-03-00 March 1850"],
+    ["originalDate", "March 1850"],
+    ["priorityDate", "March 1850"],
+  ])("reads %s stored as %j as a calendar date", (field, stored) => {
+    const of = dated({ [field]: stored });
+
+    expect(valueOf(`${field}.toString()`, of)).toBe("1850-03");
+    expect(valueOf(`${field}.year`, of)).toBe(1850);
+  });
+
   it("reads dateAdded and dateModified as timestamps", () => {
     const of = dated({});
 

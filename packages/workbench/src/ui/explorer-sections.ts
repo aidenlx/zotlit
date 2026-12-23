@@ -62,6 +62,8 @@ const ITEM_SECTIONS: readonly SectionSpec[] = [
       "creators",
       "primaryCreatorType",
       "date",
+      "originalDate",
+      "filingDate",
       "volume",
       "issue",
       "pages",

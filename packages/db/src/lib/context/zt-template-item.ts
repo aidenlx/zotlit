@@ -3,7 +3,7 @@ import { FIELD_ALIASES } from "@zotlit/zotero-types";
 import { ZT_FIELD_ALIASES } from "@/lib/context/zt-field-aliases";
 import { defineToString } from "@/lib/to-string";
 import type { TemplateCollection } from "@/lib/zt-collection";
-import { parseItemDate } from "@/lib/zt-date";
+import { parseItemDate, parseOriginalDate } from "@/lib/zt-date";
 import type { ItemDate } from "@/lib/zt-date";
 import { parseItemExtra } from "@/lib/zt-extra";
 import type { ItemExtra } from "@/lib/zt-extra";
@@ -103,6 +103,10 @@ export interface TemplateItemBaseData {
    * ```
    */
   date: ItemDate | null;
+  /** Original publication date; for a patent, the priority date. */
+  originalDate: ItemDate | null;
+  /** Filing date of a patent. */
+  filingDate: ItemDate | null;
   /** Short title. */
   shortTitle: string | null;
   /** Digital Object Identifier. */
@@ -275,6 +279,8 @@ export function itemToTemplateBaseData({
     citationKey: allFields.citationKey ?? null,
     citekey: allFields[ZT_FIELD_ALIASES.citekey] ?? null,
     date: parseItemDate(allFields.date),
+    originalDate: parseOriginalDate(allFields.originalDate),
+    filingDate: parseItemDate(allFields.filingDate),
     shortTitle: allFields.shortTitle ?? null,
     DOI: allFields.DOI ?? null,
     url: allFields.url ?? null,
