@@ -9,7 +9,7 @@ body:
 
         Requests are considered for **ZotLit v2** only. v1 is no longer
         maintained. See the
-        [migration guide](https://zotlit.aidenlx.site/docs/how-to/migrate-from-v1)
+        [migration guide](https://zotlit.com/docs/how-to/migrate-from-v1)
         to upgrade first.
   - type: textarea
     id: use-case
